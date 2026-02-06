@@ -1,0 +1,63 @@
+/*-------------------------------style--------------------------------------------------*/
+body,#top_space
+{
+    background-color: #333333;
+}
+/*-------------------------------header--------------------------------------------------*/
+#logo_container,#header_container
+{
+    background: #555555;
+}
+
+/*-------------------------------menu--------------------------------------------------*/
+#menu
+{
+    background: linear-gradient(to bottom, transparent 92%, rgb(20, 20, 20)), linear-gradient(to bottom, rgb(75, 75, 75), #232323);
+}
+#cssmenu ul ul a:hover {
+    background: #666666;
+    color: #f0f0f0;
+}
+/*-------------------------------buttons--------------------------------------------------*/
+
+.button-primary
+{
+    background: #444444;
+    color: #fff;
+    border: 1px solid #444444;
+}
+
+.button-primary:hover
+{
+    background: #666666;
+    cursor: pointer;
+    border: 1px solid #666666;
+}
+
+/*-------------------------------jquery modal--------------------------------------------------*/
+.modal header
+{
+    background: #555555;
+}
+
+/*-------------------------------loader--------------------------------------------------*/
+.loader
+{
+    border-top: 16px solid #666;
+}
+
+/*-------------------------------data tables--------------------------------------------------*/
+thead tr
+{
+    background: #555555;
+}
+
+/*-------------------------------style--------------------------------------------------*/
+#page_heading h1
+{
+    background: #cccccc;
+    color: #333333;
+}
+
+
+

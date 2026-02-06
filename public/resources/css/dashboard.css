@@ -1,0 +1,263 @@
+/* Layout and behavior improvements for the left sidebar */
+.leagues-panel {
+    /* make the panel act like a left column that can scroll internally */
+    box-sizing: border-box;
+    /* width: 200px;  */
+    min-width: 300px; /* lock width when uncollapsing */
+    max-width: 300px; /* lock width when uncollapsing */
+    flex: 0 0 220px; /* if parent is a flex container, prevent resizing */
+    background: #415E72;
+    color: #e6e6e6;
+    border-radius: 0px;
+    padding: 10px 0;
+    /* keep the sidebar visually below the fixed header (header/top_menu are above) */
+    position: -webkit-sticky;
+    position: sticky;
+    margin-top: -84px;
+    margin-bottom: auto;
+    top: 0px; /* header (90) + top menu (30) — matches the value added to #page */
+    z-index: 1; /* below header (1000) but above dropdowns/content */
+    /* max-height: calc(100vh - 120px); */
+    overflow-y: auto;
+    overflow-x: hidden; /* prevent horizontal overflow that can overlap main content */
+     /*border-bottom-right-radius: 5px;*/
+    /* border-bottom-left-radius: 5px; */
+}
+
+.league-name, .country-name, .section-title
+{
+    color:#fff;
+    font-size: 20px;
+}
+
+.leagues-panel .section {
+    padding: 0 12px 8px 12px;
+}
+
+
+.leagues-panel .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 6px;
+    color: black;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    font-size: 12px;
+    white-space: nowrap;
+    gap: 0;
+}
+
+.leagues-panel .country-header {
+    display: flex;
+    align-items: center;
+    gap: 4px; /* reduced gap so icon sits closer to wording */
+    padding: 6px 10px; /* slightly reduced padding for a tighter look */
+    background: transparent;
+    cursor: pointer;
+}
+
+.section-header,
+.country-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Collapse icon next to section title: make it compact and close to the text */
+.leagues-panel .collapse-icon {
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 8px;
+    margin-right: 0;
+    color: #c0c7ca;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.leagues-panel .country-header:hover {
+    background: rgba(255,255,255,0.02);
+}
+
+.leagues-panel .leagues-list {
+    padding-left: 16px;
+}
+
+/* Ensure individual links and headers don't force the panel wider when expanded */
+.leagues-panel .league-link {
+    color: #cfd8da;
+    text-decoration: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 4px 12px; /* small horizontal padding inside fixed width */
+    overflow: hidden; /* prevent content from overflowing the fixed width */
+}
+
+.leagues-panel .league-name {
+    display: inline-block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11px;
+    /* Allow the name to take available space but not force width */
+    max-width: calc(100% - 60px);
+}
+
+.leagues-panel .match-count {
+    flex: 0 0 auto;
+    margin-left: 8px;
+    color: #9aa2a6;
+}
+
+.leagues-panel .country-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: transparent;
+    cursor: pointer;
+    
+}
+
+.leagues-panel .country-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0; /* allows flex children to shrink in constrained containers */
+    /* keep the name compact so the toggle sits close to it */
+    flex: 0 1 auto;
+    max-width: calc(100% - 36px); /* reserve space for a uniform toggle */
+}
+
+/* Toggle icon: unify size and align to the right edge */
+.leagues-panel .toggle-icon {
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 20px; /* fixed size so it's uniform across rows */
+    margin-left: 6px; /* small gap from the wording */
+    color: #c0c7ca;
+    font-size: 12px;
+}
+
+/* Safety: hide any remaining flag-icon or match-count spans to avoid layout widening */
+.leagues-panel .flag-icon,
+.leagues-panel .match-count {
+    display: none !important;
+}
+
+/* Defensive rules: make sure any expanded content stays inside the fixed width */
+.leagues-panel, .leagues-panel * {
+    box-sizing: border-box;
+    max-width: 100%; /* do not allow child to exceed the panel width */
+}
+
+.leagues-panel .section-content,
+.leagues-panel .country-item,
+.leagues-panel .leagues-list {
+    position: relative !important; /* prevent absolute/floating positioning from escaping */
+    width: 100% !important;
+    max-width: 100% !important;
+    left: auto !important;
+    right: auto !important;
+    overflow: visible; /* allow vertical expansion but not horizontal overflow due to max-width */
+}
+
+.leagues-panel .league-item {
+    padding: 8px 5px;
+}
+
+.leagues-panel .league-link {
+    color: #cfd8da;
+    text-decoration: none;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* When the sidebar is collapsed to a narrow column elsewhere, ensure overflow still works */
+@media (max-width: 900px) {
+    .leagues-panel {
+        position: relative;
+        top: 0;
+        max-height: none;
+        width: 100%;
+        overflow: visible;
+    }
+}
+
+/*testing*/
+
+    .flag-icon {
+    margin-right: 6px;
+    vertical-align: middle;
+}
+.country-name {
+    vertical-align: middle;
+}
+
+.flag-icon {
+    margin-right: 8px;
+    vertical-align: middle;
+    width: 20px;
+    height: 14px;
+}.country-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background-color: #f8f8f8;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 100%;
+    text-decoration: none;
+}
+
+.country-header:hover {
+    background-color: #f1f1f1;
+}
+
+.country-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    overflow: hidden;
+}
+
+.fi {
+    width: 22px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.country-name {
+    font-weight: 600;
+    font-size: 15px;
+    color: gainsboro;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-decoration: none;
+}
+
+.toggle-icon {
+    color: #666;
+    font-size: 14px;
+    margin-left: 8px;
+    transition: transform 0.3s ease;
+}
+
+.toggle-icon.rotate {
+    transform: rotate(180deg);
+}
+
+
