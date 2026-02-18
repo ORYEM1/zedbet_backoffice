@@ -4,9 +4,8 @@ namespace App\Controllers;
 
 class Home extends BaseController
 {
-     public function index()
+    public function index(): string
     {
-        $vars['title'] = 'Home';
-        return view('page',$vars);
+        return view('welcome_message');
     }
 }
